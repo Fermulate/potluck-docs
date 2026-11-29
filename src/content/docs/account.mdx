@@ -1,6 +1,6 @@
 ---
 title: Your account
-description: Change your profile, language, theme, time zone and currency, save your payment methods, change your email and password, turn on two-step sign in, subscribe to your calendar feed, manage the people you blocked, export your data, sign out, or delete your account.
+description: Change your profile, language, theme, time zone and currency, save your payment methods, change your email and password, turn on two-step sign in, put your plans in Google Calendar or subscribe to your calendar feed, manage the people you blocked, export your data, sign out, or delete your account.
 ---
 
 import { Steps } from '@astrojs/starlight/components'
@@ -194,12 +194,12 @@ Below that, **What to hear about** lets you pick which kinds of updates ping you
 
 ## Calendar feed
 
-Your calendar feed is a private link that lists every plan from all your groups that has a time locked in. Calendar apps check it regularly, so new plans, changes and called-off plans show up on their own.
+Your calendar feed is a private link that lists every plan from all your groups that has a time locked in, except plans you said **Can't** to. Plans you said **Maybe** to are marked tentative. Calendar apps check it regularly, so new plans, changes and called-off plans show up on their own. Use it for Apple Calendar, Outlook and any other calendar app. For Google Calendar, [connect it](#google-calendar) instead: Google checks feeds only every few hours.
 
 <Steps>
 
 1. On **Me**, find **Calendar**, then **Calendar feed**.
-2. Tap **Subscribe** to open your calendar app and add it. Or tap **Copy feed link** and paste it into your calendar app's "add calendar from URL" option (in Google Calendar, that is **Other calendars**, then **From URL**).
+2. Tap **Subscribe** to open your calendar app and add it. Or tap **Copy feed link** and paste it into your calendar app's "add calendar from URL" option. In Outlook on the web, that is **Add calendar**, then **Subscribe from web**.
 
 </Steps>
 
@@ -209,9 +209,40 @@ Calendar apps refresh subscribed calendars on their own schedule, from a few min
 
 Anyone with your feed link can see your plans' titles, times, places and group names. If you shared it by accident, tap **Reset link** and confirm. **The old link stops working**, so subscribe again with the new one.
 
-:::note[Good to know]
-**Connect a calendar**, which would mark the times you are already busy on the availability grid, is marked **Coming soon**.
-:::
+## Google Calendar
+
+Potluck can keep your plans in Google Calendar for you. It adds a calendar named **Potluck** to your Google account and keeps it up to date: a new plan, a new time or place, a called-off plan, or a change to your RSVP shows up within a few minutes. Potluck can only manage the calendar it made. It cannot see your other calendars.
+
+<Steps>
+
+1. On **Me**, find **Calendar**, then **Google Calendar**.
+2. Tap **Connect Google Calendar**.
+3. Pick your Google account and allow Potluck to manage its own calendar.
+4. Back in Potluck, you see **Google Calendar connected. Your plans show up within a few minutes.**
+
+</Steps>
+
+If Google shows a box for the calendar permission, leave it ticked. Without it, Potluck says **Potluck needs permission to manage its own calendar. Try again and leave that box ticked.**
+
+If there is no **Connect Google Calendar** button, Google Calendar is not switched on for this Potluck server yet. Use the [calendar feed](#calendar-feed) instead.
+
+### What goes in it
+
+- Every plan from your groups that has a time locked in, from 60 days before you connected onward.
+- Not plans you said **Can't** to. Plans you said **Maybe** to are marked tentative.
+- A plan that is called off, or that belongs to a group you left or that was deleted, is removed.
+
+Under **Google Calendar**, **Me** shows **Connected as** and your Google email, and when it was last **Updated**. Right after you connect, it says **Adding your plans now.**
+
+If you delete the Potluck calendar in Google Calendar, Potluck makes a new one the next time one of your plans changes. To stop for good, disconnect.
+
+### Disconnect Google Calendar
+
+Tap **Disconnect**, then **Disconnect** again to confirm. Potluck deletes its Potluck calendar from your Google account and stops updating it.
+
+### Reconnect
+
+If you remove Potluck's access in your Google Account settings, **Me** says **Google stopped letting Potluck in, so your plans are not updating. Connect again to fix it.** Tap **Reconnect** to connect again.
 
 ## Blocked people
 
@@ -287,7 +318,7 @@ Your friends' money should not change because you left, so Potluck keeps the sha
 - **Expenses and payments** you were part of stay, so everyone's totals still add up.
 - **Open balances stay.** If you owed someone, the group still shows that debt against **Former member**. Settle up first so nobody is left waiting. See [Recording a payment](/balances/settle-up/).
 - **Groups you own** pass to the longest-standing admin, or the longest-standing member if there is no admin. A saved seat never takes over. Groups with nobody else in them who has an account are deleted.
-- Your availability, RSVPs, notifications, push and email notification settings, friends list, payment methods and calendar feed are deleted. Invite links you made stop working.
+- Your availability, RSVPs, notifications, push and email notification settings, friends list, payment methods and calendar feed are deleted. If you connected Google Calendar, Potluck deletes its Potluck calendar from your Google account. Invite links you made stop working.
 - People you blocked are unblocked, without sending any invite the block held back. Seats you [saved for people not on Potluck yet](/groups/#people-not-on-potluck-yet) stay in groups that remain, and their claim links keep working.
 
 See [Privacy and security](/privacy-and-security/) for what Potluck stores in the first place.
